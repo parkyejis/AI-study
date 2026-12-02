@@ -1,0 +1,39 @@
+# 001 실험 공통 설정. 경로는 ai-experiments/ 기준
+seed: 42
+repeats: 1                        # 프롬프트마다 몇 장 생성할지 (seed 42부터 1씩 증가)
+style_dir: ../data/raw/style      # 우리 그림체 예시 이미지 (AI-study/data/raw/style)
+reference_files:                  # 예시로 보낼 이미지. 투명 배경은 흰 배경으로 바꿔서 보냄
+  - 1_image.png                   # INTJ
+  - 2_image.png                   # ISTJ
+  - 3_image.png                   # ENFP
+  - 4_image.png                   # INFP
+  # 5~7번은 원본 배경이 검정이고, FLUX.2 [dev]가 4장까지만 받아서 두 모델 모두 1~4번만 보냄
+
+# ── 1차 / 2차 전환 ─────────────────────────────────────────
+# 1차 false: 예시 이미지 4장 + instruction + user_prompt                         → 이미지 1장
+# 2차 true : 예시 이미지 4장 + prompts.json(이미지별 설명) + instruction_with_descriptions + user_prompt → 이미지 1장
+with_descriptions: false
+
+# 1차 지시: 예시 이미지의 그림체를 따라 그려라 (그림체를 말로 설명하지 않음)
+instruction: >-
+  Draw a new cat in exactly the same art style as the attached example images.
+  Do not copy any of the example cats. Use a plain white background.
+
+# 2차 지시: 예시 이미지와 그 설명(prompts.json)을 참고해 그림체를 따라 그려라
+instruction_with_descriptions: >-
+  Draw a new cat in exactly the same art style as the attached example images.
+  Each example image is described below, in the order the images are attached.
+  Use the images and their descriptions to understand the art style, then draw the cat described at the end.
+  Do not copy any of the example cats. Use a plain white background.
+
+# 받고 싶은 그림 (사용자 작성문): "소심하지만 따뜻한 성격의 대학생 고양이"를 구체화한 한 문장
+user_prompt: >-
+  A shy but warm-hearted college student cat with gentle, slightly lowered eyes and a small bashful smile,
+  wearing round glasses and a soft knitted cardigan, hugging a stack of textbooks close to its chest.
+
+gemini:                           # 01_gemini_reference
+  model: gemini-3.1-flash-image   # Nano Banana 2
+
+flux:                             # 02_flux_reference
+  endpoint: fal-ai/flux-2/edit    # FLUX.2 [dev]. 03·04의 LoRA도 같은 FLUX.2 [dev]
+  image_size: square_hd           # 1024x1024, Gemini 기본(1K) 출력과 맞춤
