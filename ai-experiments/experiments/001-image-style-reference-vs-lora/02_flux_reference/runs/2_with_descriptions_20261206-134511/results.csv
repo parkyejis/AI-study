@@ -1,0 +1,2 @@
+﻿prompt_id,seed,file,seconds,cost_prompt,cost_input_images,cost_output_image,cost_total,error
+user,42,user_seed42.png,30.38,0.0,0.048,0.012583,0.060583,

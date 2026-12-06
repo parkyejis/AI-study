@@ -9,10 +9,11 @@ reference_files:                  # 예시로 보낼 이미지. 투명 배경은
   - 4_image.png                   # INFP
   # 5~7번은 원본 배경이 검정이고, FLUX.2 [dev]가 4장까지만 받아서 두 모델 모두 1~4번만 보냄
 
-# ── 1차 / 2차 전환 ─────────────────────────────────────────
-# 1차 false: 예시 이미지 4장 + instruction + user_prompt                         → 이미지 1장
-# 2차 true : 예시 이미지 4장 + prompts.json(이미지별 설명) + instruction_with_descriptions + user_prompt → 이미지 1장
-with_descriptions: true
+# ── 실행 모드 (결과 폴더 이름이 됨) ─────────────────────────
+# 1_images_only      : 예시 이미지 4장 + instruction + user_prompt (두 모델 공통)
+# 2_with_descriptions: 예시 이미지 4장 + instruction_with_descriptions + prompts.json(이미지별 설명) + user_prompt (공통)
+# 3_model_prompts    : 예시 이미지 4장 + 모델별 전용 프롬프트 (아래 gemini.prompt / flux.prompt)
+mode: 3_model_prompts
 
 # 1차 지시: 예시 이미지의 그림체를 따라 그려라 (그림체를 말로 설명하지 않음)
 instruction: >-
@@ -33,9 +34,55 @@ user_prompt: >-
   A shy but warm-hearted college student cat with gentle, slightly lowered eyes and a small bashful smile,
   wearing round glasses and a soft knitted cardigan, hugging a stack of textbooks close to its chest.
 
+# 3차 전용 사용자 입력: 실제 서비스처럼 성격·성향만 뭉뚱그려 적는다 (외모는 모델이 정함)
+# 아래 gemini.prompt / flux.prompt 안의 {persona} 자리에 들어간다
+persona: A shy but warm-hearted college student.
+
 gemini:                           # 01_gemini_reference
   model: gemini-3.1-flash-image   # Nano Banana 2
+  # 3차 전용: 그림체를 항목별로 자세히 + 마지막에 "따라 하지 마라" 금지 목록 (Gemini는 부정문을 잘 따름)
+  prompt: |-
+    Create a new character illustration in the exact art style of the attached example images.
+    The examples are a style reference only: copy how they are drawn, not what they show.
+
+    Art style to match:
+    - Thick, uniform black outlines with the same line weight everywhere and clean, smooth curves.
+    - Flat solid color fills with only a very faint soft shading. No fur texture, no brush strokes, no fabric texture.
+    - A large, round, front-facing head that is slightly wider than it is tall, with pointed ears and pink inner ears.
+    - Simple eyes: solid black round pupils, each with one small white highlight dot.
+    - A tiny black rounded-triangle nose and a small "ω"-shaped mouth drawn with a thin black line.
+    - Soft pink oval blush on both cheeks, and two or three thin straight black whiskers on each side that extend past the face outline.
+    - A few small, simple doodles around the head, all in one single accent color.
+    - Plain white background, one centered character, sticker-like composition.
+
+    The person this cat represents:
+    {persona}
+
+    Design the cat yourself so that it expresses this personality.
+    Choose its fur color and pattern, facial expression, pose, small props or clothing, and the doodle color
+    so that someone looking at it can feel this personality at a glance.
+    It must be a clearly new cat that nobody would mistake for any of the examples.
+
+    Do not copy the example cats:
+    - Do not reuse their fur colors or patterns.
+    - Do not reuse their poses, accessories or doodles.
+    - Do not draw any badge, label, letters or text.
+    - Do not draw the example cats anywhere in the image. Draw only this one new cat.
 
 flux:                             # 02_flux_reference
   endpoint: fal-ai/flux-2/edit    # FLUX.2 [dev]. 03·04의 LoRA도 같은 FLUX.2 [dev]
   image_size: square_hd           # 1024x1024, Gemini 기본(1K) 출력과 맞춤
+  # 3차 전용: 부정문 없이 긍정문으로. 그림체(어떻게 그리는지)만 자세히, 고양이 외모는 성격에서 새로 만들게 함
+  # (FLUX는 "~하지 마"를 잘 못 따르고 문장 속 단어를 그리려 하므로, 예시 고양이의 특징은 아예 언급하지 않음)
+  prompt: >-
+    A single brand-new cartoon cat character, drawn in the same drawing style as the reference images,
+    centered on a clean pure white background.
+    The cat's personality: {persona}
+    Its own original fur color and pattern, facial expression, pose and small outfit or props all clearly show this personality.
+    Drawing style: a large, round, front-facing head, pointed ears with pink inner ears,
+    simple solid black round pupils with one small white highlight each, a tiny black rounded-triangle nose,
+    a small mouth drawn with a thin black line, soft pink oval blush on both cheeks,
+    and two or three thin straight black whiskers on each side.
+    Thick, uniform black outlines and flat solid colors with smooth, even fills, like a clean vector cartoon sticker.
+    A few small simple doodles in one accent color float around its head.
+    This one new cat is the only character in the picture, and the rest of the white background is empty.

@@ -16,12 +16,13 @@
 01과 02는 같은 프롬프트, 같은 seed, 1024×1024로 생성한다.
 예시 이미지: 두 모델 모두 1~4번 4장을 보낸다 (FLUX.2 [dev] 한도 4장, 5~7번은 원본 배경이 검정). 투명 배경은 흰 배경으로 바꿔서 보낸다.
 
-### 보내는 프롬프트 (config.yaml의 `with_descriptions`로 1차/2차 전환, 결과는 각각 이미지 1장)
+### 보내는 프롬프트 (config.yaml의 `mode`로 전환, 결과는 각각 이미지 1장)
 
-| 실행 | `with_descriptions` | 보내는 것 |
+| 실행 | `mode` | 보내는 것 |
 |---|---|---|
-| 1차 | `false` | 예시 이미지 4장 + `instruction` + `user_prompt` |
-| 2차 | `true` | 예시 이미지 4장 + `prompts.json`(이미지별 설명) + `instruction_with_descriptions` + `user_prompt` |
+| 1차 | `1_images_only` | 예시 이미지 4장 + `instruction` + `user_prompt` |
+| 2차 | `2_with_descriptions` | 예시 이미지 4장 + `prompts.json`(이미지별 설명) + `instruction_with_descriptions` + `user_prompt` |
+| 3차 | `3_model_prompts` | 예시 이미지 4장 + 모델별 전용 프롬프트(`gemini.prompt`: 그림체 상세 + 금지 목록 / `flux.prompt`: 부정문 없이 그림체만 상세) + `persona`(성격만 뭉뚱그린 사용자 입력, 외모는 모델이 정함) |
 
 - `instruction`: 예시 그림체를 따라 그려라 (그림체를 말로 설명하지 않음)
 - `instruction_with_descriptions`: 예시 이미지와 아래 설명을 참고해 그림체를 따라 그려라
@@ -32,7 +33,7 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `config.yaml` | 공통 설정: seed, 생성 장수, 예시 이미지 4장, 1차/2차 전환(`with_descriptions`), 지시문 2개, 사용자 작성문(`user_prompt`), 각 AI 모델 이름 |
+| `config.yaml` | 공통 설정: seed, 생성 장수, 예시 이미지 4장, 실행 모드(`mode`), 지시문 2개, 사용자 작성문(`user_prompt`), 각 AI 모델 이름 |
 | `prompts.json` | 2차에서 보내는 예시 이미지 4장 각각의 설명 |
 | `shared.py` | 01·02가 같이 쓰는 코드: 설정 읽기, 프롬프트마다 반복 실행, 이미지·CSV 저장 |
 | `01_gemini_reference/run.py` | Gemini 호출. 예시 이미지를 매번 같이 보냄 |
@@ -81,7 +82,7 @@
 uv run python experiments/001-image-style-reference-vs-lora/01_gemini_reference/run.py
 uv run python experiments/001-image-style-reference-vs-lora/02_flux_reference/run.py
 # 각 폴더 runs/<실행 이름>/outputs/ 이미지를 보고 같은 폴더 review.csv 에 점수 작성
-# 2차: config.yaml 에서 with_descriptions: true 로 바꾸고 위 두 줄 다시 실행
+# 1차/2차/3차: config.yaml 의 mode 를 바꾸고 위 두 줄 다시 실행 (실행마다 새 폴더)
 uv run python experiments/001-image-style-reference-vs-lora/compare.py
 ```
 `compare.py` 결과: `comparison/summary.csv`(비교표), `comparison/comparison.png`(시간 / 가격 항목별 누적 / 내 점수 막대그래프). 모든 단계 × 실행이 한 표에 나온다.

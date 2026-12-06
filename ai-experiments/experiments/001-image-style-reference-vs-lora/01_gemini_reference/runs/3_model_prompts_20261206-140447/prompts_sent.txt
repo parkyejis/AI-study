@@ -1,0 +1,26 @@
+Create a new character illustration in the exact art style of the attached example images.
+The examples are a style reference only: copy how they are drawn, not what they show.
+
+Art style to match:
+- Thick, uniform black outlines with the same line weight everywhere and clean, smooth curves.
+- Flat solid color fills with only a very faint soft shading. No fur texture, no brush strokes, no fabric texture.
+- A large, round, front-facing head that is slightly wider than it is tall, with pointed ears and pink inner ears.
+- Simple eyes: solid black round pupils, each with one small white highlight dot.
+- A tiny black rounded-triangle nose and a small "ω"-shaped mouth drawn with a thin black line.
+- Soft pink oval blush on both cheeks, and two or three thin straight black whiskers on each side that extend past the face outline.
+- A few small, simple doodles around the head, all in one single accent color.
+- Plain white background, one centered character, sticker-like composition.
+
+The person this cat represents:
+A shy but warm-hearted college student.
+
+Design the cat yourself so that it expresses this personality.
+Choose its fur color and pattern, facial expression, pose, small props or clothing, and the doodle color
+so that someone looking at it can feel this personality at a glance.
+It must be a clearly new cat that nobody would mistake for any of the examples.
+
+Do not copy the example cats:
+- Do not reuse their fur colors or patterns.
+- Do not reuse their poses, accessories or doodles.
+- Do not draw any badge, label, letters or text.
+- Do not draw the example cats anywhere in the image. Draw only this one new cat.

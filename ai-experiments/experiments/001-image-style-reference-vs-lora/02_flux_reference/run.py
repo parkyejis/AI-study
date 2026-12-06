@@ -40,7 +40,7 @@ def main() -> None:
         # 결과는 URL로 오므로 내려받는다 (다운로드 시간은 장당 시간에 포함하지 않음)
         return llm_client.download(result["images"][0]["url"]), record
 
-    run_all(HERE, config, refs, generate)
+    run_all(HERE, config, refs, generate, "flux")
 
 
 if __name__ == "__main__":

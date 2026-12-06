@@ -23,7 +23,7 @@ def main() -> None:
         # 예시 이미지는 매 호출마다 같이 보낸다 (그래서 매번 입력 이미지 비용이 든다)
         return llm_client.gemini_image(model, prompt, refs, seed=seed, tag="001-01-gemini")
 
-    run_all(HERE, config, refs, generate)
+    run_all(HERE, config, refs, generate, "gemini")
 
 
 if __name__ == "__main__":

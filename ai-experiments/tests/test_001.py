@@ -44,34 +44,39 @@ def test_reference_images_flattened_on_white(tmp_path, monkeypatch):
     assert Image.open(path).getpixel((0, 0)) == (255, 255, 255)
 
 
-def test_run_all_keeps_my_review_on_rerun(tmp_path):
-    config = {"seed": 42, "repeats": 2, "instruction": "style"}
-    calls = []
+def test_run_all_sends_model_prompt_into_new_folder_each_run(tmp_path, monkeypatch):
+    config = {"seed": 42, "repeats": 2, "mode": "3_model_prompts", "persona": "shy",
+              "gemini": {"prompt": "gemini {persona}"}, "flux": {"prompt": "flux only {persona}"}}
+    sent = []
 
     def fake_generate(prompt, seed):
-        calls.append(seed)
+        sent.append(prompt)
         if seed == 43:
             raise RuntimeError("blocked")
         return b"png", {"seconds": 1.5, "cost_prompt": 0, "cost_input_images": 0.01,
                         "cost_output_image": 0.02, "cost_total": 0.03}
 
-    shared.run_all(tmp_path, config, fake_generate)
-    review = tmp_path / "review.csv"
-    rows = list(csv.DictReader(review.open(encoding="utf-8-sig")))
-    assert len(rows) == 9  # 프롬프트 9개 × 성공한 seed 1개
-    rows[0]["score"] = "5"
-    with review.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=shared.REVIEW_FIELDS)
-        writer.writeheader()
-        writer.writerows(rows)
+    from datetime import datetime
+    times = iter([datetime(2026, 12, 6, 10, 0, 0), datetime(2026, 12, 6, 10, 0, 1)])
+    monkeypatch.setattr(shared, "datetime", type("D", (), {"now": staticmethod(lambda: next(times))}))
+    shared.run_all(tmp_path, config, [], fake_generate, "flux")
+    shared.run_all(tmp_path, config, [], fake_generate, "flux")
 
-    shared.run_all(tmp_path, config, fake_generate)
+    runs = sorted(p.name for p in (tmp_path / "runs").iterdir())
+    assert runs == ["3_model_prompts_20261206-100000", "3_model_prompts_20261206-100001"]
+    assert set(sent) == {"flux only shy"}
+    run_dir = tmp_path / "runs" / runs[0]
+    results = pd.read_csv(run_dir / "results.csv", encoding="utf-8-sig")
+    assert results["error"].notna().sum() == 1
+    review = list(csv.DictReader((run_dir / "review.csv").open(encoding="utf-8-sig")))
+    assert len(review) == 1  # 실패한 seed 43은 채점 목록에서 빠짐
+    assert (run_dir / "outputs" / "user_seed42.png").read_bytes() == b"png"
 
-    rows = list(csv.DictReader(review.open(encoding="utf-8-sig")))
-    assert len(rows) == 9 and rows[0]["score"] == "5"
-    results = pd.read_csv(tmp_path / "results.csv", encoding="utf-8-sig")
-    assert results["error"].notna().sum() == 9
-    assert (tmp_path / "outputs" / "INTP_seed42.png").read_bytes() == b"png"
+
+def test_run_name_rejects_unknown_mode():
+    import pytest
+    with pytest.raises(SystemExit):
+        shared.run_name({"mode": "typo"})
 
 
 def test_compare_summarize_step_averages_successes_only(tmp_path):
