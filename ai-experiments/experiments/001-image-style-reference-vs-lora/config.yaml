@@ -1,5 +1,5 @@
 # 001 실험 공통 설정. 경로는 ai-experiments/ 기준
-seed: 42
+seed: 43
 repeats: 1                        # 프롬프트마다 몇 장 생성할지 (seed 42부터 1씩 증가)
 style_dir: ../data/raw/style      # 우리 그림체 예시 이미지 (AI-study/data/raw/style)
 reference_files:                  # 예시로 보낼 이미지. 투명 배경은 흰 배경으로 바꿔서 보냄

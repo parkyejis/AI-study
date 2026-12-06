@@ -88,7 +88,7 @@ def run_all(step_dir: Path, config: dict, refs: list[Path], generate: Generate, 
     run_dir = step_dir / "runs" / f"{run_name(config)}_{stamp}"
     out_dir = run_dir / "outputs"
     out_dir.mkdir(parents=True)
-    print(f"실행: {run_dir.name}")
+    print(f"실행: {run_dir.name} / seed {config['seed']}부터 {config['repeats']}장")
 
     prompt = build_prompt(config, refs, model)
     (run_dir / "prompts_sent.txt").write_text(prompt, encoding="utf-8")
