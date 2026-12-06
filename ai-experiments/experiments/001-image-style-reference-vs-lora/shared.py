@@ -1,7 +1,7 @@
 """01·02 단계가 같이 쓰는 코드: 설정·프롬프트·예시 이미지 읽기, 반복 실행, 결과 저장.
 
 실행할 때마다 각 단계 폴더의 runs/<실행 이름>/ 에 이런 파일이 생긴다.
-실행 이름은 config의 with_descriptions로 정해진다 (1차 1_images_only, 2차 2_with_descriptions).
+실행 이름은 config의 with_descriptions + 실행 시각 (예: 2_with_descriptions_20261206-153000). 실행마다 새 폴더라 덮어쓰지 않는다.
 - prompts_sent.txt  실제로 보낸 프롬프트 전문
 - outputs/*.png  생성된 이미지 (git에 안 올라감)
 - results.csv    자동 기록: 이미지별 시간, 비용(프롬프트/입력 이미지/출력 이미지), 오류
@@ -11,6 +11,7 @@
 import csv
 import json
 from collections.abc import Callable
+from datetime import datetime
 from pathlib import Path
 
 import yaml
@@ -75,9 +76,11 @@ def build_prompt(config: dict, refs: list[Path]) -> str:
 
 def run_all(step_dir: Path, config: dict, refs: list[Path], generate: Generate) -> None:
     """프롬프트 하나로 repeats장(기본 1장) 생성하고 runs/<실행 이름>/에 저장."""
-    run_dir = step_dir / "runs" / run_name(config)
+    # 실행마다 시각을 붙인 새 폴더 → 이전 실행 결과를 덮어쓰지 않음
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_dir = step_dir / "runs" / f"{run_name(config)}_{stamp}"
     out_dir = run_dir / "outputs"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True)
     print(f"실행: {run_dir.name}")
 
     prompt = build_prompt(config, refs)

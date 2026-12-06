@@ -41,7 +41,7 @@
 | `../../common/llm_client.py` | 실제 API 호출, 시간 측정, 모든 호출을 `outputs/calls.jsonl`에 기록 |
 | `../../common/cost.py` | 단가표, 비용 계산 |
 
-실행하면 각 단계 폴더의 `runs/<실행 이름>/`에 생기는 것 (1차 `runs/1_images_only/`, 2차 `runs/2_with_descriptions/`):
+실행하면 각 단계 폴더의 `runs/<실행 이름>/`에 생기는 것 (실행마다 새 폴더: 예 `runs/1_images_only_20261206-153000/`, `runs/2_with_descriptions_20261206-160000/`):
 
 | 파일 | 내용 |
 |---|---|

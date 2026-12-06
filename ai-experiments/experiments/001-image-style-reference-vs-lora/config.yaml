@@ -12,7 +12,7 @@ reference_files:                  # 예시로 보낼 이미지. 투명 배경은
 # ── 1차 / 2차 전환 ─────────────────────────────────────────
 # 1차 false: 예시 이미지 4장 + instruction + user_prompt                         → 이미지 1장
 # 2차 true : 예시 이미지 4장 + prompts.json(이미지별 설명) + instruction_with_descriptions + user_prompt → 이미지 1장
-with_descriptions: false
+with_descriptions: true
 
 # 1차 지시: 예시 이미지의 그림체를 따라 그려라 (그림체를 말로 설명하지 않음)
 instruction: >-
