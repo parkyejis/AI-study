@@ -1,0 +1,3 @@
+Draw a new cat in exactly the same art style as the attached example images. Keep the same bright colors and bold black outlines as the examples, but fill each color area smoothly and evenly, without blotchy or uneven texture. Do not copy any of the example cats. Use a plain white background.
+
+Cat to draw: A shy but warm-hearted college student cat with gentle, slightly lowered eyes and a small bashful smile, wearing round glasses and a soft knitted cardigan, hugging a stack of textbooks close to its chest.

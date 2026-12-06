@@ -3,11 +3,11 @@
 import json
 import mimetypes
 import time
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 import fal_client
+import httpx
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -78,8 +78,10 @@ def upload(path: Path) -> str:
 
 
 def download(url: str) -> bytes:
-    with urllib.request.urlopen(url, timeout=120) as response:
-        return response.read()
+    # urllib은 Windows에서 CA를 못 찾아 SSL 실패 → certifi를 쓰는 httpx 사용
+    response = httpx.get(url, timeout=120, follow_redirects=True)
+    response.raise_for_status()
+    return response.content
 
 
 def _tokens_of(details: list | None, modality: str) -> int:

@@ -17,7 +17,7 @@ with_descriptions: false
 # 1차 지시: 예시 이미지의 그림체를 따라 그려라 (그림체를 말로 설명하지 않음)
 instruction: >-
   Draw a new cat in exactly the same art style as the attached example images.
-  Color the cat with clean flat fills and crisp color boundaries: no watercolor, pastel, or blotchy textures.
+  Keep the same bright colors and bold black outlines as the examples, but fill each color area smoothly and evenly, without blotchy or uneven texture.
   Do not copy any of the example cats. Use a plain white background.
 
 # 2차 지시: 예시 이미지와 그 설명(prompts.json)을 참고해 그림체를 따라 그려라
@@ -25,7 +25,7 @@ instruction_with_descriptions: >-
   Draw a new cat in exactly the same art style as the attached example images.
   Each example image is described below, in the order the images are attached.
   Use the images and their descriptions to understand the art style, then draw the cat described at the end.
-  Color the cat with clean flat fills and crisp color boundaries: no watercolor, pastel, or blotchy textures.
+  Keep the same bright colors and bold black outlines as the examples, but fill each color area smoothly and evenly, without blotchy or uneven texture.
   Do not copy any of the example cats. Use a plain white background.
 
 # 받고 싶은 그림 (사용자 작성문): "소심하지만 따뜻한 성격의 대학생 고양이"를 구체화한 한 문장
